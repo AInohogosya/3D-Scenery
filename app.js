@@ -11,6 +11,9 @@ class FaceTracking3D {
         this.faceLight = document.getElementById('faceLight');
         this.faceStatusText = document.getElementById('faceStatus');
         this.debugValues = document.getElementById('debugValues');
+        this.toggleControlsBtn = document.getElementById('toggleControls');
+        this.controlsPanel = document.getElementById('controls');
+        this.controlsVisible = true;
         
         // North orientation properties
         this.northOrientationBtn = null;
@@ -76,6 +79,11 @@ class FaceTracking3D {
             this.sensitivityValue.textContent = this.sensitivity.toFixed(1);
         });
         
+        // Setup toggle controls
+        if (this.toggleControlsBtn) {
+            this.toggleControlsBtn.addEventListener('click', () => this.toggleControls());
+        }
+        
         // Setup north orientation button
         this.northOrientationBtn = document.getElementById('northOrientationBtn');
         if (this.northOrientationBtn) {
@@ -84,6 +92,9 @@ class FaceTracking3D {
         
         // Setup device orientation listener
         this.setupDeviceOrientation();
+        
+        // Setup keyboard shortcuts
+        this.setupKeyboardShortcuts();
         
         // Setup mouse fallback for desktop
         this.setupMouseFallback();
@@ -436,6 +447,31 @@ class FaceTracking3D {
         this.cubeAngularVelocity.set(0, 0, 0);
         
         this.updateStatus('View reset', 'success');
+    }
+    
+    toggleControls() {
+        this.controlsVisible = !this.controlsVisible;
+        
+        if (this.controlsPanel) {
+            if (this.controlsVisible) {
+                this.controlsPanel.classList.remove('hidden');
+                this.toggleControlsBtn.textContent = 'Hide Controls';
+                this.toggleControlsBtn.style.left = '10px';
+            } else {
+                this.controlsPanel.classList.add('hidden');
+                this.toggleControlsBtn.textContent = 'Show Controls';
+                this.toggleControlsBtn.style.left = '10px';
+            }
+        }
+    }
+    
+    setupKeyboardShortcuts() {
+        document.addEventListener('keydown', (e) => {
+            // H key to toggle controls
+            if (e.key === 'h' || e.key === 'H') {
+                this.toggleControls();
+            }
+        });
     }
     
     setupDeviceOrientation() {

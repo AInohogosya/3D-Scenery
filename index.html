@@ -50,6 +50,31 @@
             padding: 15px;
             border-radius: 8px;
             border: 1px solid #333;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        
+        #controls.hidden {
+            transform: translateX(-110%);
+            opacity: 0;
+        }
+        
+        #toggleControls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 11;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+        
+        #toggleControls:hover {
+            background: rgba(0, 0, 0, 0.9);
         }
         
         button {
@@ -93,6 +118,8 @@
     <div id="container">
         <video id="webcam" autoplay muted></video>
         <canvas id="canvas"></canvas>
+        
+        <button id="toggleControls">Hide Controls</button>
         
         <div id="controls">
             <h3>Real-World Cube Controls</h3>
