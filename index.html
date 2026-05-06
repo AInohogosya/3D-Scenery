@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-World 3D Cube</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            overflow: hidden;
+        }
+        
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #webcam {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 320px;
+            height: 240px;
+            border: 2px solid #fff;
+            border-radius: 8px;
+            z-index: 10;
+            opacity: 0.8;
+            transform: scaleX(-1); /* Flip horizontally for mirror effect */
+        }
+        
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        
+        #status {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .loading {
+            color: #ffc107;
+        }
+        
+        .success {
+            color: #28a745;
+        }
+        
+        .error {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <video id="webcam" autoplay muted></video>
+        <canvas id="canvas"></canvas>
+        
+        <div id="controls">
+            <h3>Real-World Cube Controls</h3>
+            <button id="startBtn">Start Webcam</button>
+            <button id="stopBtn" disabled>Stop Webcam</button>
+            <button id="resetBtn">Reset View</button>
+            <button id="northOrientationBtn">Orient to North</button>
+            
+            <div id="status">Click "Start Webcam" to begin</div>
+            
+            <div id="faceIndicator" style="margin-top: 10px; padding: 8px; background: #333; border-radius: 4px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div id="faceLight" style="width: 12px; height: 12px; border-radius: 50%; background: #666;"></div>
+                    <span id="faceStatus">No face detected</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <label>Sensitivity: <input type="range" id="sensitivity" min="0.1" max="2" step="0.1" value="1"></label>
+                <div>Value: <span id="sensitivityValue">1.0</span></div>
+            </div>
+            
+            <div id="debugInfo" style="margin-top: 15px; padding: 8px; background: #222; border-radius: 4px; font-size: 11px; font-family: monospace;">
+                <div style="color: #888;">Debug Info:</div>
+                <div id="debugValues">No data</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- MediaPipe Face Mesh -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
